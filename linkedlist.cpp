@@ -1,4 +1,5 @@
 #include <iostream>
+#include<vector>
 using namespace std;
 struct node{
     int data;
@@ -97,19 +98,85 @@ void display(struct node *h){
         cout<<(h)->data<<" -> ";
         (h)=(h)->next; 
     }   
-} 
+}
+void search(node *h,int key){
+    while(h!=NULL){
+        if(h->data==key){
+            cout<<"Element does exist";
+            return;
+        }
+        h=h->next; 
+    }
+    cout<<"Does not exist";
+}
+bool is_sorted(node *h){
+    int x=-32748;
+    while(h!=NULL){
+        if(h->data<x){
+            return false;
+        }
+        x=h->data;
+        h=h->next;
+    }
+    return true;
+}
+void reverse(node *h){
+    vector<int> a;
+    node *cur=h;
+    while(cur!=NULL){
+        a.push_back(cur->data);
+        cur=cur->next;
+    }
+    int i=a.size()-1;
+    cur=h;
+    while(cur!=NULL){
+        cur->data=a[i--];
+        cur=cur->next;
+    }
+}
+node* reverse2(node *h){
+    node *curr=h;
+    node *prev=NULL;
+    node *n=NULL;
+    while(curr!=NULL){
+        n=curr->next;
+        curr->next=prev;
+        prev=curr;
+        curr=n;
+    }
+    return prev;// while printing use head=reverse2(head);
+}
+node* merge(node *h1, node *&h2){
+    if(h1==NULL){
+        node* result=h2;   // list 2 is the whole merged list
+        h2=NULL;
+        return result;
+    }
+    node* first=h1;
+    while(first->next!=NULL){
+        first=first->next;
+    }
+    first->next=h2;        // attach list 2 at the tail
+    h2=NULL;               // head2 in main becomes empty
+    return h1;
+}
 int main(){
     struct node *head=NULL;
+    struct node *head2=NULL;
     insertatbeg(&head,10);
+    insertatbeg(&head2,50);
     display(head);
     cout<<endl;
     insertatposition(&head,1,20);
+    insertatposition(&head2,1,60);
     display(head);
     cout<<endl;
     insertatend(&head,40);
+    insertatend(&head2,80);
     display(head);
     cout<<endl;
     insertatposition(&head,2,30);
+    insertatposition(&head2,2,70);
     display(head);
     cout<<endl;
     delatbeg(&head);
@@ -118,11 +185,11 @@ int main(){
     insertatbeg(&head,10);
     display(head);
     cout<<endl;
+    display(head2);
     cout<<endl;
-    delend(&head);
+    merge(head,head2);
     display(head);
     cout<<endl;
-    delend(&head);
-    display(head);
+    display(head2);
     return 0;
 } 
